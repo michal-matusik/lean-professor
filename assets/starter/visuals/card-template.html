@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{CONCEPT_ID}} · concept card</title>
+<!-- Concept card template. The tutor copies this to visuals/<concept>-card.html, fills every {{…}},
+     and opens it with `open visuals/<concept>-card.html`. Self-contained: no network needed. -->
+<style>
+  :root { --ink:#1d2433; --muted:#6b7385; --blue:#cfe3f5; --gold:#f2c14e; --red:#b0234a; --bg:#fbfbf8; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:32px; background:var(--bg); color:var(--ink);
+         font: 15px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  .card { max-width: 980px; margin: 0 auto; display:grid; gap:18px;
+          grid-template-columns: 1fr 1fr; grid-template-areas: "head head" "why idea" "pic pic" "ex mist" "check check"; }
+  header { grid-area: head; border-bottom: 3px solid var(--ink); padding-bottom: 8px; }
+  header h1 { margin:0; font-size: 26px; }
+  header .meta { color: var(--muted); font-size: 13px; }
+  section { background:#fff; border:1px solid #e3e5ea; border-radius:10px; padding:14px 16px; }
+  section h2 { margin:0 0 6px; font-size: 13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .why { grid-area: why; } .idea { grid-area: idea; } .pic { grid-area: pic; text-align:center; }
+  .ex { grid-area: ex; } .mist { grid-area: mist; } .check { grid-area: check; }
+  .pic img { max-width:100%; } pre { background:#f4f5f7; padding:10px; border-radius:8px; overflow:auto; font-size:13px; }
+  .mist li::marker { content: "✗  "; color: var(--red); }
+  .check li::marker { content: "?  "; color: var(--ink); font-weight: 700; }
+  .tag { display:inline-block; background:var(--gold); border-radius:6px; padding:1px 8px; font-size:12px; margin-right:6px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <header>
+    <h1>{{CONCEPT_TITLE}}</h1>
+    <div class="meta"><span class="tag">{{CONCEPT_ID}}</span> Goal: {{GOAL}} · torch {{TORCH_VERSION}} · sources: {{SOURCES}}</div>
+  </header>
+  <section class="why"><h2>Why it exists</h2>{{WHY: 2–3 sentences on the problem this solves}}</section>
+  <section class="idea"><h2>Core idea</h2>{{IDEA: the mechanism in plain words, 3–5 short lines}}</section>
+  <section class="pic"><h2>Picture</h2>
+    <img src="{{FIGURE_FILE.png}}" alt="{{FIGURE_ALT}}">
+    <pre>{{OPTIONAL ASCII DIAGRAM}}</pre>
+  </section>
+  <section class="ex"><h2>Worked example (not assessed)</h2><pre>{{CODE + REAL OUTPUT}}</pre></section>
+  <section class="mist"><h2>Common mistakes</h2><ul>{{<li>mistake → why it's wrong</li> ×2–4}}</ul></section>
+  <section class="check"><h2>Can you answer these without notes?</h2><ul>{{<li>question</li> ×3, no answers}}</ul></section>
+</div>
+</body>
+</html>

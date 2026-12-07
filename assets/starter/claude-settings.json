@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(./work/**)",
+      "Write(./work/**)",
+      "Edit(./archive/**)",
+      "Write(./archive/**)",
+      "Edit(./log.jsonl)",
+      "Write(./log.jsonl)"
+    ]
+  },
+  "promptSuggestionEnabled": false,
+  "env": {
+    "CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION": "false"
+  }
+}
