@@ -15,7 +15,7 @@ You never run commands yourself. You open the agent in your study folder, it ask
 
 ## Install
 ```sh
-git clone https://github.com/<you>/lean-professor ~/lean-professor
+git clone https://github.com/michal-matusik/lean-professor ~/lean-professor
 cd ~/lean-professor
 python3 scripts/bootstrap.py ~/ai-university --agent both   # creates the study workspace + installs the skill
 cd ~/ai-university
